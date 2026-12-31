@@ -1,0 +1,12 @@
+[
+  {
+    "startTime": "2025-07-18T08:12:00+05:30",
+    "endTime": "2025-07-18T08:26:00+05:30",
+    "timelinePath": [
+      { "point": "geo:7.294,80.635", "durationMinutesOffsetFromStartTime": "0" },
+      { "point": "geo:7.293,80.638", "durationMinutesOffsetFromStartTime": "6" },
+      { "point": "geo:7.289,80.642", "durationMinutesOffsetFromStartTime": "14" }
+    ],
+    "activity": { "topCandidate": { "type": "WALKING" }, "distanceMeters": 1030 }
+  }
+]

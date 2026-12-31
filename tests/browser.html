@@ -1,0 +1,84 @@
+<!doctype html><base href="/" /><title>TravelWrapped export checks</title>
+<style>
+  body {
+    font: 16px sans-serif;
+    background: #091122;
+    color: #fff;
+  }
+  canvas,
+  video {
+    height: 60vh;
+  }
+  button {
+    padding: 10px;
+  }
+</style>
+<button id="run">Check local export</button>
+<button id="full">Full HD 30s</button>
+<button id="compat">Recorder</button>
+<button id="audio">Check silent audio track</button>
+<p></p>
+<canvas></canvas><video controls></video>
+<script type="module">
+  import '/src/style.css'
+  import { exampleScore } from '/src/video/score'
+  import { encode } from '/src/video/encode'
+  import { defaults } from '/src/video/story'
+  import { createInput, readTimeline } from '/src/core/parser'
+  import { normalize, select } from '/src/core/engine'
+  import { initialFilter } from '/src/core/types'
+  const status = document.querySelector('p')
+  const run = async (res, dur, compat = false, sound = false) => {
+    try {
+      status.textContent = 'Parsing'
+      const input = createInput()
+      await readTimeline(await (await fetch('/data/sri-lanka.json')).blob(), input)
+      const summary = select(normalize(input), initialFilter())
+      let audio = dur === 30 ? await exampleScore() : undefined
+      if (sound) {
+        const bytes = new Uint8Array(96044),
+          v = new DataView(bytes.buffer)
+        for (const [p, s] of [
+          [0, 'RIFF'],
+          [8, 'WAVEfmt '],
+          [36, 'data'],
+        ])
+          bytes.set(new TextEncoder().encode(s), p)
+        for (const [p, n] of [
+          [4, 96036],
+          [16, 16],
+          [24, 48000],
+          [28, 96000],
+          [40, 96000],
+        ])
+          v.setUint32(p, n, true)
+        for (const [p, n] of [
+          [20, 1],
+          [22, 1],
+          [32, 2],
+          [34, 16],
+        ])
+          v.setUint16(p, n, true)
+        audio = new File([bytes], 'silent.wav', { type: 'audio/wav' })
+      }
+      const result = await encode(
+        document.querySelector('canvas'),
+        summary,
+        { ...defaults, audio, resolution: res, duration: dur },
+        { paused: false, cancel: false },
+        (x) => (status.textContent = JSON.stringify(x)),
+        compat,
+      )
+      document.querySelector('video').src = URL.createObjectURL(result.blob)
+      status.textContent =
+        'PASS · ' + JSON.stringify({ ...result, bytes: result.blob.size, meters: summary.meters })
+      window.addEventListener('pagehide', () => result.release(), { once: true })
+    } catch (e) {
+      status.textContent = 'FAIL ' + e.message + ' ' + e.stack
+    }
+  }
+  document.querySelector('#run').onclick = () => run(480, 6)
+  document.querySelector('#full').onclick = () => run(1080, 30)
+  document.querySelector('#compat').onclick = () => run(480, 6, true)
+  document.querySelector('#audio').onclick = () => run(480, 6, false, true)
+</script>

@@ -1,0 +1,50 @@
+<!doctype html><base href="/" /><title>TravelWrapped frame review</title>
+<style>
+  body {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    background: black;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+  }
+</style>
+<script type="module">
+  import '/src/style.css'
+  import { defaults, dimensions } from '/src/video/story'
+  import { getAssets } from '/src/video/assets'
+  import { createFilm } from '/src/video/film'
+  import { demoData } from '/src/components/Hero'
+  const [summary, maps] = await Promise.all([demoData(), getAssets()])
+  const query = new URLSearchParams(location.search)
+  const opts = {
+    ...defaults,
+    ratio: query.get('ratio') || '9:16',
+    camera: query.get('camera') || defaults.camera,
+    resolution: +query.get('res') || 540,
+  }
+  const [w, h] = dimensions(opts)
+  const work = document.createElement('canvas')
+  work.width = w
+  work.height = h
+  const film = createFilm(work, summary, opts, maps)
+  const times = query.get('t')?.split(',').map(Number) || [
+    0, 1.8, 2.6, 3.45, 4.55, 5.55, 6.36, 7.84, 9.8, 11.51, 13.6, 15.92, 16.5, 17.5, 21, 24, 26.83, 31,
+  ]
+  if (times.length <= 4)
+    document.body.style.gridTemplateColumns =
+      'repeat(' + times.length + ',min(500px,' + 100 / times.length + '%))'
+  for (const t of times) {
+    film.render(t / 33)
+    const out = document.createElement('canvas')
+    out.width = w
+    out.height = h
+    out.title = String(t)
+    out.getContext('2d').drawImage(work, 0, 0)
+    document.body.append(out)
+  }
+  film.dispose()
+  document.body.append('Ready')
+</script>

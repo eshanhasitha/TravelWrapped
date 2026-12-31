@@ -1,0 +1,17 @@
+{
+  "timelineObjects": [
+    {
+      "activitySegment": {
+        "startLocation": { "latitudeE7": 60330000, "longitudeE7": 802170000 },
+        "endLocation": { "latitudeE7": 60530000, "longitudeE7": 801990000 },
+        "duration": {
+          "startTimestamp": "2024-04-03T09:20:00+05:30",
+          "endTimestamp": "2024-04-03T09:40:00+05:30"
+        },
+        "distance": 3580,
+        "activityType": "CYCLING",
+        "waypointPath": { "waypoints": [{ "latE7": 60460000, "lngE7": 802050000 }] }
+      }
+    }
+  ]
+}

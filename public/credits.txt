@@ -1,0 +1,68 @@
+TravelWrapped geographic and visual credits
+
+The Sri Lankan demonstration is synthetic. The demo uses mapped transport corridors and fictional travel dates. The lights in the dark map are stylized accents
+near roads and population centres. They are not remotely sensed observations.
+
+Natural Earth (public domain)
+https://www.naturalearthdata.com/about/terms-of-use/
+Derived 1:10m land and country polygons, roads, lakes, rivers and populated
+places. Country geometry has been simplified and packaged as local mapbox
+vector tiles and compact line arrays. Extra named Sri Lankan points anchor
+the demonstration. Map outlines and names are provided for context only.
+
+NASA Earth Observatory, NASA Goddard Space Flight Center
+https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/
+https://science.nasa.gov/earth/earth-observatory/earth-at-night/
+The global color and night textures are reduced-size versions of the Blue
+Marble and night lights maps distributed in the three-globe examples.
+https://github.com/vasturiano/three-globe/tree/master/example/img
+Blue Marble imagery by Reto Stöckli with enhancements by Robert Simmon.
+Night lights credit NASA Earth Observatory / NOAA. No endorsement implied.
+
+SRTM data courtesy of the U.S. Geological Survey. Regional terrain tiles
+accessed on 2026-12-30 through the Mapzen Terrain Tiles collection.
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+The Sri Lanka raster combines a hillshade, roads, coastline, waterways,
+illustrative lighting and original color mapping. The corresponding height
+texture comes from the same ground elevation samples.
+
+Global relief uses the land elevations of SRTM15+ v2.7 downsampled to the
+10-arc-minute GMT earth_relief_10m_p grid. Tozer et al. (2019).
+https://doi.org/10.1029/2019EA000658
+https://www.generic-mapping-tools.org/remote-datasets/earth-relief.html
+
+The mark, route styling, and low-poly transport models are original to
+this application. User-provided audio and building footprints are not
+included. Users must hold rights to publish their chosen audio and overlays.
+
+See THIRD_PARTY.txt for bundled code and font notices. Mediabunny source
+for the unmodified MPL-2.0 package can be obtained from its npm release.
+https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz
+
+Cinematic Earth
+Contains modified Copernicus Sentinel data (2021) processed by the ESA
+WorldCover consortium. © ESA WorldCover project 2021. The regional texture
+uses 2021 Sentinel-2 RGB/NIR annual composites. The data were resampled,
+color graded, combined with USGS SRTM hillshading and given an illustrative
+sea color. Coastal shading is for appearance only. Elevation is exaggerated
+for the perspective camera. These are regional composites, not live images.
+https://registry.opendata.aws/esa-worldcover-vito-composites/
+https://creativecommons.org/licenses/by/4.0/
+
+The cloud layer uses the NASA Blue Marble 2002 cloud composite. Its position
+and the lighting in the animation are illustrative.
+https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/
+
+Example trip geometry © OpenStreetMap contributors.
+https://www.openstreetmap.org/copyright
+https://download.geofabrik.de/asia/sri-lanka.html
+The demonstration database at data/sri-lanka.json is available under the
+Open Database License 1.0. It uses an undirected graph of roads and railways,
+weighted by road class. The routes were simplified for playback. Dates,
+stops and travel modes describe fictional trips. No navigation guidance,
+travel direction or real transit schedule is implied.
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Coast is an original AI-generated instrumental created for this example.
+The soundtrack can be removed in the editor. Imported trips start silent.
