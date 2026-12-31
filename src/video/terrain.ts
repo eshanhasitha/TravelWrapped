@@ -61,7 +61,11 @@ export function terrain(c: Ctx, assets: Assets, regional: boolean) {
   const full = regional && low ? texture(photo, 2400, 3360) : texture(photo)
   const half = regional ? texture(photo, full.w / 2, full.h / 2) : full
   const getHeight = heightField(regional ? assets.dem : assets.elevation, regional)
-  const step = Math.min(w, h) > 820 ? 6 : 4
+  // Terrain is a photographic background. Rasterize it at half linear
+  // resolution and expand each sample to 2x2 output pixels; this cuts the
+  // hottest per-frame CPU sampling work by roughly 4x with little visible loss.
+  const sampleScale = 2
+  const step = Math.min(w, h) > 820 ? 8 : 6
   const cols = Math.ceil(w / step)
   const line1 = new Float64Array(2 * (cols + 1)),
     line2 = new Float64Array(line1.length)
@@ -82,7 +86,7 @@ export function terrain(c: Ctx, assets: Assets, regional: boolean) {
     fill(row, 0)
     for (let top = 0; top < h; top += step) {
       fill(next, top + step)
-      for (let y = top; y < Math.min(top + step, h); y++) {
+      for (let y = top; y < Math.min(top + step, h); y += sampleScale) {
         const fraction = (y - top) / step
         let u = mix(row[0], next[0], fraction),
           v = mix(row[1], next[1], fraction)
@@ -92,17 +96,14 @@ export function terrain(c: Ctx, assets: Assets, regional: boolean) {
             V = mix(row[k + 1], next[k + 1], fraction)
           const du = (U - u) / step,
             dv = (V - v) / step
-          for (let stop = Math.min(w, x + step); x < stop; x++, u += du, v += dv) {
-            if (regional)
-              rgba[x + y * w] =
-                u >= 0 && v >= 0 && u < tw - 1 && v < th - 1 ? pixel(data, tw, u, v) : 0xff4d2d05
-            else
-              rgba[x + y * w] = pixel(
-                data,
-                tw,
-                clamp((u + tw * 3) % tw, 0, tw - 1.01),
-                clamp(v, 0, th - 1.01),
-              )
+          for (let stop = Math.min(w, x + step); x < stop; x += sampleScale, u += du * sampleScale, v += dv * sampleScale) {
+            const color = regional
+              ? u >= 0 && v >= 0 && u < tw - 1 && v < th - 1
+                ? pixel(data, tw, u, v)
+                : 0xff4d2d05
+              : pixel(data, tw, clamp((u + tw * 3) % tw, 0, tw - 1.01), clamp(v, 0, th - 1.01))
+            for (let yy = y; yy < Math.min(y + sampleScale, h); yy++)
+              for (let xx = x; xx < Math.min(x + sampleScale, stop); xx++) rgba[xx + yy * w] = color
           }
           u = U
           v = V
