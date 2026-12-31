@@ -140,7 +140,9 @@ export async function encode(
     if (!forceRecorder && typeof VideoEncoder !== 'undefined') {
       for (const format of ['avc', 'vp9', 'vp8'] as const) {
         if (
-          (await mb.canEncodeVideo(format, { width, height, bitrate, frameRate }).catch(() => false)) &&
+          (await mb
+            .canEncodeVideo(format, { width, height, bitrate, frameRate, hardwareAcceleration: 'prefer-hardware' })
+            .catch(() => false)) &&
           (!audio ||
             (await mb
               .canEncodeAudio(format === 'avc' ? 'aac' : 'opus', {
@@ -213,7 +215,8 @@ export async function encode(
       const source = new mb.CanvasSource(canvas, {
         codec: selected,
         bitrate,
-        latencyMode: 'quality',
+        latencyMode: 'realtime',
+        hardwareAcceleration: 'prefer-hardware',
         keyFrameInterval: 2,
       })
       output.addVideoTrack(source, { frameRate })

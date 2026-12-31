@@ -251,9 +251,11 @@ export function createFilm(
       c.drawImage(img, x - size * 1.06, y - size * 1.06, size * 2.12, size * 2.12)
     } else {
       // Software orthographic projection for devices without WebGL 2.
-      const n = 400
+      // The fallback only animates during the short opening shot. Keep its
+      // software raster small; the final canvas scales it cleanly enough.
+      const n = 220
       bitmap ??= layer(n, n)
-      if (!fallback || isGlobe) fallback = globe.getImageData(0, 0, 2048, 1024)
+      if (!fallback) fallback = globe.getImageData(0, 0, 2048, 1024)
       const out = bitmap.createImageData(n, n),
         a = (lat * Math.PI) / 180
       for (let i = 0; i < n * n; i++) {
